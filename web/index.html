@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systems Workbench</title><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script></head>
+<body>
+<header class="top"><div class="wordmark"><span>SW</span> Systems Workbench</div><div id="connection" class="pill" role="status">Connecting</div></header>
+<div class="layout">
+<aside class="rail"><div class="eyebrow">PROJECT CATALOG</div><label for="search" class="sr-only">Filter projects</label><input id="search" type="search" placeholder="Find a project"><nav aria-label="Projects" id="apps"></nav></aside>
+<main>
+<section id="intro"><div class="eyebrow">LOCAL OPERATIONS CONSOLE</div><h1>Inspect the data.<br>Keep it on your machine.</h1><p>Open a project, submit your own files, and turn the results into a report. No sign-in or cloud deployment required.</p><div id="domains" class="cards"></div></section>
+<section id="work" hidden aria-labelledby="title">
+<div class="eyebrow" id="domain"></div><h1 id="title"></h1><p id="description"></p>
+<form id="input-form">
+<label for="input">Paste input</label><textarea id="input" rows="9" placeholder="Paste the lines or structured text specified below"></textarea>
+<label for="files">Or select local files <small>up to 5 MiB each · 8 MiB per request</small></label><input id="files" type="file" multiple>
+<details><summary>Input format and advanced options</summary><div class="format" id="format"></div><label for="options">Options (JSON object)</label><textarea id="options" rows="4" placeholder="{}"></textarea></details>
+<div class="action"><label class="check"><input id="save" type="checkbox"> Save report on this device</label><button id="run" class="primary" type="submit">Run project</button></div>
+<p id="message" role="status" aria-live="polite"></p>
+</form>
+<section id="results" hidden aria-labelledby="results-title"><div class="action"><h2 id="results-title">Run results</h2><div class="actions"><button id="artifact" type="button" hidden>Download artifact</button><button id="export" type="button">Export JSON</button></div></div><div id="output"></div></section>
+<p class="sources"><a id="source" target="_blank" rel="noopener noreferrer">View Devpost inspiration</a></p>
+</section>
+<section id="history" aria-labelledby="history-title"><div class="action"><h2 id="history-title">Activity</h2><small>Live updates · stored locally</small></div><ol id="runs"></ol></section>
+</main>
+</div>
+</body>
+</html>

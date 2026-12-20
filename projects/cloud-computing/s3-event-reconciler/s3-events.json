@@ -1,0 +1,5 @@
+{"Records":[
+ {"eventVersion":"2.1","eventSource":"aws:s3","eventName":"ObjectCreated:Put","s3":{"bucket":{"name":"redacted-export-bucket"},"object":{"key":"reports%2FJune+summary.csv","versionId":"v2","sequencer":"10"}}},
+ {"eventVersion":"2.1","eventSource":"aws:s3","eventName":"ObjectCreated:Put","s3":{"bucket":{"name":"redacted-export-bucket"},"object":{"key":"reports%2FJune+summary.csv","versionId":"v1","sequencer":"F"}}},
+ {"eventVersion":"2.1","eventSource":"aws:s3","eventName":"ObjectCreated:Put","s3":{"bucket":{"name":"redacted-export-bucket"},"object":{"key":"reports%2FJune+summary.csv","versionId":"v2","sequencer":"00010"}}}
+]}
