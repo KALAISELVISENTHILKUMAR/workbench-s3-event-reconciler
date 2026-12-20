@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import importlib.util
 import json
@@ -61,10 +62,15 @@ class Store:
             conn.execute("""CREATE TABLE IF NOT EXISTS runs(
                 id INTEGER PRIMARY KEY AUTOINCREMENT, app TEXT NOT NULL, at TEXT NOT NULL,
                 duration_ms INTEGER NOT NULL, output BLOB)""")
+    @contextmanager
     def connect(self):
         conn = sqlite3.connect(self.path, timeout=8)
-        conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            conn.row_factory = sqlite3.Row
+            with conn:
+                yield conn
+        finally:
+            conn.close()
     def add(self, app, duration_ms, result):
         with self.changed, self.connect() as conn:
             cur = conn.execute("INSERT INTO runs(app,at,duration_ms,output) VALUES(?,?,?,?)",
